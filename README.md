@@ -3,7 +3,7 @@
 A learning e-commerce project built the "grown-up" way: FastAPI + PostgreSQL + Redis +
 S3-compatible storage + Celery/RabbitMQ, all in Docker.
 
-[![CI](https://github.com/qqslava/test/actions/workflows/ci.yml/badge.svg)](https://github.com/qqslava/test/actions/workflows/ci.yml)
+[![CI](https://github.com/qqslava/qa-portfolio-shop/actions/workflows/ci.yml/badge.svg)](https://github.com/qqslava/qa-portfolio-shop/actions/workflows/ci.yml)
 
 ## Tests at a glance
 
