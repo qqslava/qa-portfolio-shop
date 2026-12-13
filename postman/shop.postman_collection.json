@@ -249,7 +249,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"PM-{{run}}-A@Example.COM\",\n  \"password\": \"PmCustomer-pass-1\",\n  \"full_name\": \"Олена Тестова\"\n}",
+              "raw": "{\n  \"email\": \"PM-{{run}}-A@Example.COM\",\n  \"password\": \"PmCustomer-pass-1\",\n  \"full_name\": \"Jane Tester\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -678,7 +678,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Creating accounts: duplicates (including a different letter case), password and name length boundaries, a validation matrix of bad payloads."
         },
         {
           "name": "Login",
@@ -834,7 +835,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Logging in with the form (OAuth2) flow: right and wrong credentials, unknown email gets the same answer as a wrong password (no user enumeration)."
         },
         {
           "name": "Tokens",
@@ -1068,7 +1070,7 @@
                       "pm.test(\"It's customer A\", () => {",
                       "const u = pm.response.json();",
                       "pm.expect(u.id).to.eql(Number(pm.collectionVariables.get(\"aId\")));",
-                      "pm.expect(u.full_name).to.eql(\"Олена Тестова\");",
+                      "pm.expect(u.full_name).to.eql(\"Jane Tester\");",
                       "});"
                     ]
                   }
@@ -1091,7 +1093,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "What the API does with bad access tokens: none at all, garbage, a tampered signature, `alg=none`, a token signed with a guessed secret, a refresh token used as an access token."
         },
         {
           "name": "Refresh rotation",
@@ -1287,7 +1290,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Each refresh returns a new pair and kills the old refresh token; reusing a used token is refused."
         },
         {
           "name": "Logout",
@@ -1471,9 +1475,11 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Logout revokes the refresh token and is idempotent; the revoked token can't be refreshed any more, while the short-lived access token keeps working until it expires (by design)."
         }
-      ]
+      ],
+      "description": "Registration, login, access/refresh tokens and logout. Checks input boundaries, case-insensitive emails, that login errors don't reveal which emails exist, that forged or tampered JWTs are rejected, and that refresh tokens rotate and can't be reused."
     },
     {
       "name": "02 Categories",
@@ -2451,7 +2457,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "The category tree: three levels, breadcrumbs, product counts, moving a category between parents, protection against cycles (a category inside its own child), slug rules, and who may change what."
     },
     {
       "name": "03 Brands",
@@ -2920,7 +2927,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "Brand CRUD: unique names and slugs, length limits, access rules, 404 for unknown brands."
     },
     {
       "name": "04 Characteristics (attributes)",
@@ -3520,7 +3528,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "Product characteristics (attributes) such as RAM or screen size: unique code that can't be changed later, units, the filterable flag, null handling."
     },
     {
       "name": "05 Products",
@@ -4067,7 +4076,8 @@
                 "url": "{{baseUrl}}/health",
                 "auth": {
                   "type": "noauth"
-                }
+                },
+                "description": "Three invalid products, each refused with its own message: unknown category → \"Category does not exist\", unknown brand → \"Brand does not exist\", unknown characteristic → \"Unknown attributes: …\""
               },
               "response": []
             },
@@ -4157,7 +4167,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Creating products: defaults, a data-driven validation matrix, slug uniqueness, unknown category or brand, old price below the price."
         },
         {
           "name": "Read",
@@ -4299,7 +4310,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Reading a product by slug: unknown slugs are 404, hidden products are invisible to guests and customers but an admin can preview them."
         },
         {
           "name": "List, search, filters",
@@ -5259,7 +5271,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "The catalog list: search by name, description, brand and slug (case-insensitive, `%` and `_` taken literally), every filter, every sort order, and pages that never overlap."
         },
         {
           "name": "Facets (filter sidebar)",
@@ -5425,7 +5438,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Counts for the filter sidebar. Each facet ignores its own filter, so ticking one brand still shows the counts for the others."
         },
         {
           "name": "Update",
@@ -6148,9 +6162,11 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "PATCH semantics: only sent fields change, explicit null clears optional fields and is refused for required ones, characteristics are replaced as a set."
         }
-      ]
+      ],
+      "description": "Products from every angle: creation defaults, validation, hidden products, search, filters, sorting, paging, filter facets, discount math and partial updates."
     },
     {
       "name": "06 Product images",
@@ -6815,7 +6831,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "Uploading product photos: the public URL works, file type is detected from content (a PNG named `.txt` is accepted, a plain text file is refused with 415), access rules, reordering (the first image is the main one) and deleting."
     },
     {
       "name": "07 Cart",
@@ -7615,7 +7632,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"contact_name\": \"Олена\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Умань, НП №1\"\n}",
+              "raw": "{\n  \"contact_name\": \"Jane\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Uman, Nova Poshta #1\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -7669,7 +7686,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "The server-side cart: adding and changing quantities, the 99 cap, stock limits, hidden products marked as unavailable, PUT sets the quantity instead of adding, totals that add up, checkout blocked with a list of problems."
     },
     {
       "name": "08 Orders",
@@ -7691,9 +7709,9 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"0501234567\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7703,9 +7721,9 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"+38050123456\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7715,9 +7733,9 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"+3805012345678\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7727,9 +7745,9 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"+38050123456a\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7739,9 +7757,9 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"+380 50 123 45 67\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7751,9 +7769,9 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"+380501234567\",",
-                      "   \"shipping_address\": \"Уман\"",
+                      "   \"shipping_address\": \"Uman\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7763,7 +7781,7 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"+380501234567\",",
                       "   \"shipping_address\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
                       "  },",
@@ -7777,7 +7795,7 @@
                       "  {",
                       "   \"contact_name\": \"\",",
                       "   \"phone\": \"+380501234567\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7789,7 +7807,7 @@
                       "  {",
                       "   \"contact_name\": \"   \",",
                       "   \"phone\": \"+380501234567\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7801,7 +7819,7 @@
                       "  {",
                       "   \"contact_name\": \"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\",",
                       "   \"phone\": \"+380501234567\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  422,",
                       "  \"aAccess\"",
@@ -7819,9 +7837,9 @@
                       "  \"POST\",",
                       "  \"/orders\",",
                       "  {",
-                      "   \"contact_name\": \"Олена Тестова\",",
+                      "   \"contact_name\": \"Jane Tester\",",
                       "   \"phone\": \"+380501234567\",",
-                      "   \"shipping_address\": \"Умань, відділення НП №1\"",
+                      "   \"shipping_address\": \"Uman, Nova Poshta branch 1\"",
                       "  },",
                       "  401,",
                       "  null",
@@ -7912,7 +7930,7 @@
                       "pm.expect(o.status).to.eql(\"pending\");",
                       "pm.expect(o.total).to.eql(\"2700.00\");",
                       "pm.expect(o.user_id).to.eql(Number(pm.collectionVariables.get(\"aId\")));",
-                      "pm.expect([o.contact_name, o.phone]).to.eql([\"Олена Тестова\", \"+380501234567\"]);",
+                      "pm.expect([o.contact_name, o.phone]).to.eql([\"Jane Tester\", \"+380501234567\"]);",
                       "pm.expect(o.cancelled_at).to.be.null;",
                       "});",
                       "pm.test(\"Items are a snapshot of name and price\", () => {",
@@ -7947,7 +7965,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"contact_name\": \"Олена Тестова\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Умань, відділення НП №1\"\n}",
+                  "raw": "{\n  \"contact_name\": \"Jane Tester\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Uman, Nova Poshta branch 1\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -8051,7 +8069,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"contact_name\": \"Олена Тестова\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Умань, відділення НП №1\"\n}",
+                  "raw": "{\n  \"contact_name\": \"Jane Tester\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Uman, Nova Poshta branch 1\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -8103,7 +8121,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Placing an order from the cart: contact and Ukrainian phone validation, stock is reserved, the cart is emptied, the confirmation email arrives."
         },
         {
           "name": "Reading and privacy",
@@ -8597,7 +8616,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "A customer sees only their own orders, filtered by status; someone else's order is reported as missing (404), not forbidden, so its existence doesn't leak, while an admin sees everyone's. Renaming a product later doesn't change the order history (names and prices are snapshots)."
         },
         {
           "name": "Lifecycle: pending → paid → shipped → completed",
@@ -9189,7 +9209,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "The order state machine: each legal transition works and sends an email, each illegal jump (e.g. pending → completed) is refused with 409."
         },
         {
           "name": "Cancellation returns stock",
@@ -9273,7 +9294,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"contact_name\": \"Олена Тестова\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Умань, відділення НП №1\"\n}",
+                  "raw": "{\n  \"contact_name\": \"Jane Tester\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Uman, Nova Poshta branch 1\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -9522,7 +9543,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"contact_name\": \"Олена Тестова\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Умань, відділення НП №1\"\n}",
+                  "raw": "{\n  \"contact_name\": \"Jane Tester\",\n  \"phone\": \"+380501234567\",\n  \"shipping_address\": \"Uman, Nova Poshta branch 1\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -9649,9 +9670,11 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Cancelling puts the items back in stock: a customer can cancel while the order is pending, an admin can cancel a paid one, cancelling twice is refused (409), and a cancellation email goes out."
         }
-      ]
+      ],
+      "description": "Orders end to end: checkout validation, stock reservation, privacy, every allowed and forbidden status change, price and name snapshots, and the emails that go out (checked in Mailpit)."
     },
     {
       "name": "09 Reviews",
@@ -9738,8 +9761,8 @@
                   "});",
                   "pm.test(\"Author is the full name, text trimmed, is_mine\", () => {",
                   "const r = pm.response.json();",
-                  "pm.expect(r.author).to.eql(\"Олена Тестова\");",
-                  "pm.expect(r.text).to.eql(\"Чудовий ноутбук\");",
+                  "pm.expect(r.author).to.eql(\"Jane Tester\");",
+                  "pm.expect(r.text).to.eql(\"Great laptop\");",
                   "pm.expect(r.is_mine).to.be.true;",
                   "});",
                   "pm.collectionVariables.set(\"reviewAId\", pm.response.json().id);"
@@ -9768,7 +9791,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"rating\": 5,\n  \"text\": \"  Чудовий ноутбук  \"\n}",
+              "raw": "{\n  \"rating\": 5,\n  \"text\": \"  Great laptop  \"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -9815,7 +9838,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"rating\": 4,\n  \"text\": \"Добрий ноутбук\"\n}",
+              "raw": "{\n  \"rating\": 4,\n  \"text\": \"Good laptop\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -10350,7 +10373,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "Reviews: the first post creates (201), the next one updates (200), the average rating is recalculated, author names are masked, `is_mine` depends on who is looking, admins can moderate."
     },
     {
       "name": "10 Admin panel",
@@ -10609,7 +10633,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "The stats endpoint that feeds the admin dashboard."
         },
         {
           "name": "Orders",
@@ -10820,7 +10845,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Order search by `#number` (exactly that order), customer email and phone, combined with a status filter; opening an order card."
         },
         {
           "name": "Customers",
@@ -11371,7 +11397,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Blocking and unblocking (a blocked user's token stops working at once), promoting and demoting admins, an admin can't lock themselves out."
         },
         {
           "name": "Reviews moderation",
@@ -11587,7 +11614,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Finding a spam review by text and rating, rating filter validation, deleting it."
         },
         {
           "name": "Product visibility and stock filters",
@@ -11862,7 +11890,8 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "Admin product list filters: hidden or visible, in stock, low stock, out of stock."
         },
         {
           "name": "CSV export / import",
@@ -12176,9 +12205,11 @@
               },
               "response": []
             }
-          ]
+          ],
+          "description": "CSV export (UTF-8 BOM for Excel, expected columns) and import: a dry run reports per-row errors, and nothing is changed unless every row is valid."
         }
-      ]
+      ],
+      "description": "Admin-only endpoints. Every one of them is checked for guest (401), customer (403) and admin access."
     },
     {
       "name": "11 Security and robustness",
@@ -12589,7 +12620,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "Hostile and odd input: unknown routes and methods, malformed JSON, mass assignment on register, SQL injection in search and category slugs, path traversal, a token in the query string, Basic auth, HTML stored as plain text."
     },
     {
       "name": "12 Cleanup",
@@ -13234,7 +13266,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "Deletes what the run created. Deleting something still in use is refused (409) first, then everything goes; order history survives product deletion."
     }
   ]
 }

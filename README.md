@@ -1,7 +1,41 @@
-# shop
+# QA portfolio shop
 
-A learning e-commerce project built the "grown-up" way: FastAPI + PostgreSQL + Redis +
-S3-compatible storage + Celery/RabbitMQ, all in Docker.
+[![CI](https://github.com/qqslava/qa-portfolio-shop/actions/workflows/ci.yml/badge.svg)](https://github.com/qqslava/qa-portfolio-shop/actions/workflows/ci.yml)
+
+## About this project
+
+This is my QA portfolio. The online store is the system under test; the tests are the point.
+
+I wanted something closer to a real product than a demo app, so the store has what real
+projects have: a storefront and an admin panel, user accounts, a cart and checkout, an
+order lifecycle, background jobs, and emails. On top of it there is a test strategy on
+three levels:
+
+- **API tests** (Postman + Newman): every endpoint, including validation boundaries,
+  permissions per role, the order state machine, and security probes
+- **Integration tests** (pytest): business rules against a real database, including two
+  buyers racing for the last item in stock
+- **E2E tests** (Playwright): full user journeys in a real browser, down to the
+  confirmation email
+
+All of it runs in GitHub Actions on every push.
+
+**How it was built:** with AI assistance. Claude wrote most of the application and test
+code; I decided what to build and what to test, and reviewed the results.
+
+**Stack:** FastAPI, PostgreSQL, Redis, S3-compatible storage (SeaweedFS), Celery with
+RabbitMQ, Mailpit, nginx, all in Docker.
+
+## Tests at a glance
+
+| Suite | Tool | Size | Where |
+|---|---|---|---|
+| API tests | Postman + Newman | 313 requests, ~1700 assertions | [`postman/`](postman/) |
+| Integration tests | pytest | 233 test runs | [`backend/tests/`](backend/tests/) |
+| E2E tests | Playwright + pytest | 43 tests | [`e2e/tests/`](e2e/tests/) |
+
+**[TESTING.md](TESTING.md)** explains how the suites split the work and lists every Postman
+request with what it checks. All three suites run in CI on every push and pull request.
 
 ## Quick start (Ubuntu)
 
@@ -12,7 +46,7 @@ S3-compatible storage + Celery/RabbitMQ, all in Docker.
 ./shop.sh seed                              # optional: demo catalog, reviews, order history
 ```
 
-Log in on the storefront with the admin account and open **Адмінка** in the header.
+Log in on the storefront with the admin account and open **Admin** in the header.
 
 **How everything works and how to add features: [docs/GUIDE.md](docs/GUIDE.md).**
 
@@ -158,7 +192,7 @@ Details: [docs/GUIDE.md § 3.13](docs/GUIDE.md#313-admin-panel--frontendjsadmin-
 
 A single-page app in plain JavaScript modules (`frontend/js/`), no framework and no build step.
 nginx serves it and proxies `/api` to FastAPI, so UI and API share one origin (no CORS).
-UI copy is Ukrainian; API error messages are English and translated in the UI.
+All UI copy is English. Raw API errors are reworded into friendlier messages in the UI.
 
 Every element the tests touch has a `data-testid`, and money values carry a raw
 `data-amount` next to the locale-formatted text, so tests don't break on copy, layout
@@ -172,12 +206,15 @@ or number formatting changes.
 ./shop.sh postman # Postman collection via Newman: 313 API requests, ~1700 assertions
 ```
 
+Overview of all suites and the full API test catalog: [TESTING.md](TESTING.md).
+
 ### Postman collection
 
 `postman/` holds a full API test suite you can open in the Postman app or run headless:
 auth edge cases and forged JWTs, validation boundaries, permissions for every role, filters
 and facets, the order state machine with stock checks, emails in Mailpit, admin endpoints,
-CSV, security probes. It creates its own data and cleans up. See [postman/README.md](postman/README.md).
+CSV, security probes. It creates its own data and cleans up. See [postman/README.md](postman/README.md);
+every request and its checks are listed in [TESTING.md](TESTING.md#api-test-catalog-postman).
 
 ### Browser (e2e) tests
 
