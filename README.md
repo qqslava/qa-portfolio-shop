@@ -1,9 +1,30 @@
-# shop
-
-A learning e-commerce project built the "grown-up" way: FastAPI + PostgreSQL + Redis +
-S3-compatible storage + Celery/RabbitMQ, all in Docker.
+# QA portfolio shop
 
 [![CI](https://github.com/qqslava/qa-portfolio-shop/actions/workflows/ci.yml/badge.svg)](https://github.com/qqslava/qa-portfolio-shop/actions/workflows/ci.yml)
+
+## About this project
+
+This is my QA portfolio. The online store is the system under test; the tests are the point.
+
+I wanted something closer to a real product than a demo app, so the store has what real
+projects have: a storefront and an admin panel, user accounts, a cart and checkout, an
+order lifecycle, background jobs, and emails. On top of it there is a test strategy on
+three levels:
+
+- **API tests** (Postman + Newman): every endpoint, including validation boundaries,
+  permissions per role, the order state machine, and security probes
+- **Integration tests** (pytest): business rules against a real database, including two
+  buyers racing for the last item in stock
+- **E2E tests** (Playwright): full user journeys in a real browser, down to the
+  confirmation email
+
+All of it runs in GitHub Actions on every push.
+
+**How it was built:** with AI assistance. Claude wrote most of the application and test
+code; I decided what to build and what to test, and reviewed the results.
+
+**Stack:** FastAPI, PostgreSQL, Redis, S3-compatible storage (SeaweedFS), Celery with
+RabbitMQ, Mailpit, nginx, all in Docker.
 
 ## Tests at a glance
 
