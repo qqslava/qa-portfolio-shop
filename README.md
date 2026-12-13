@@ -3,6 +3,19 @@
 A learning e-commerce project built the "grown-up" way: FastAPI + PostgreSQL + Redis +
 S3-compatible storage + Celery/RabbitMQ, all in Docker.
 
+[![CI](https://github.com/qqslava/test/actions/workflows/ci.yml/badge.svg)](https://github.com/qqslava/test/actions/workflows/ci.yml)
+
+## Tests at a glance
+
+| Suite | Tool | Size | Where |
+|---|---|---|---|
+| API tests | Postman + Newman | 313 requests, ~1700 assertions | [`postman/`](postman/) |
+| Integration tests | pytest | 233 test runs | [`backend/tests/`](backend/tests/) |
+| E2E tests | Playwright + pytest | 43 tests | [`e2e/tests/`](e2e/tests/) |
+
+**[TESTING.md](TESTING.md)** explains how the suites split the work and lists every Postman
+request with what it checks. All three suites run in CI on every push and pull request.
+
 ## Quick start (Ubuntu)
 
 ```bash
@@ -172,12 +185,15 @@ or number formatting changes.
 ./shop.sh postman # Postman collection via Newman: 313 API requests, ~1700 assertions
 ```
 
+Overview of all suites and the full API test catalog: [TESTING.md](TESTING.md).
+
 ### Postman collection
 
 `postman/` holds a full API test suite you can open in the Postman app or run headless:
 auth edge cases and forged JWTs, validation boundaries, permissions for every role, filters
 and facets, the order state machine with stock checks, emails in Mailpit, admin endpoints,
-CSV, security probes. It creates its own data and cleans up. See [postman/README.md](postman/README.md).
+CSV, security probes. It creates its own data and cleans up. See [postman/README.md](postman/README.md);
+every request and its checks are listed in [TESTING.md](TESTING.md#api-test-catalog-postman).
 
 ### Browser (e2e) tests
 

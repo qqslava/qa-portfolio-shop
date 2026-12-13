@@ -5,6 +5,9 @@
 walks every endpoint, then deletes what it created. Running it again and again on the same
 database is safe.
 
+**Every request and what it checks: [TESTING.md › API test catalog](../TESTING.md#api-test-catalog-postman).**
+After changing the collection, regenerate it with `python3 postman/catalog.py` (CI fails if it's stale).
+
 | File | What it is |
 |---|---|
 | `shop.postman_collection.json` | the collection |

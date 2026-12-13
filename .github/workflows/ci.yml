@@ -30,6 +30,9 @@ jobs:
       - name: Lint
         run: ./shop.sh lint
 
+      - name: Test catalog is up to date (TESTING.md)
+        run: python3 postman/catalog.py --check
+
       - name: Integration tests
         run: ./shop.sh test
 
